@@ -1,0 +1,44 @@
+name: Build Android app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.10.2'
+      - name: Put the Glimpse screens inside the Android app
+        run: |
+          mkdir -p android/app/src/main/assets/web
+          cp index.html styles.css store.js native.js brain.js iris.js app.js icon-192.png android/app/src/main/assets/web/
+      - name: Load your signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/glimpse.jks"
+          else
+            echo "::warning::No signing key secret. Updates will not install over this build."
+          fi
+      - name: Test and build
+        working-directory: android
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/glimpse.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: gradle testReleaseUnitTest assembleRelease --no-daemon
+      - name: Publish the app file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Glimpse.apk
+          gh release create "build-$GITHUB_RUN_NUMBER" Glimpse.apk --title "Glimpse build $GITHUB_RUN_NUMBER" --notes "Download Glimpse.apk on your phone."

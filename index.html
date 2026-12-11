@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com">
+<meta name="theme-color" content="#07030f">
+<title>Glimpse AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!--APP-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b57cff"/><stop offset="1" stop-color="#ff2e63"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 48 48"><path d="M4 24C11 11 31 7 44 20" fill="none" stroke="#a45cff" stroke-width="4" stroke-linecap="round"/><path d="M44 24C37 37 17 41 4 28" fill="none" stroke="#ff2e63" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="23" r="7" fill="#f4edff"/><circle cx="29.5" cy="20.5" r="2.4" fill="#7b2cff"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/></symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M12 7h8M12 16h8"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM7 12v5c3 2 7 2 10 0v-5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div id="splash"><svg viewBox="0 0 48 48"><use href="#logo"/></svg><p id="splash-text">Starting Glimpse…</p></div>
+
+<div id="app">
+  <header class="top">
+    <a class="brand" href="#home"><svg viewBox="0 0 48 48"><use href="#logo"/></svg><span>Glimpse AI</span></a>
+    <span class="chip warn" id="mode-chip">Test mode</span>
+    <a class="iconbtn" href="#preferences" data-tab="preferences" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></a>
+  </header>
+  <div id="offline" class="banner" hidden>You're offline. Everything in this version still works on your phone.</div>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="#home" data-tab="home"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+    <a href="#chat" data-tab="chat"><svg class="ic"><use href="#i-chat"/></svg>Chat</a>
+    <a href="#memory" data-tab="memory"><svg class="ic"><use href="#i-memory"/></svg>Memory<b id="mem-badge" class="badge" hidden></b></a>
+    <a href="#tasks" data-tab="tasks"><svg class="ic"><use href="#i-tasks"/></svg>Tasks<b id="task-badge" class="badge" hidden></b></a>
+    <a href="#learning" data-tab="learning"><svg class="ic"><use href="#i-learn"/></svg>Learning</a>
+  </nav>
+
+  <main id="main"></main>
+</div>
+
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<!--/APP-->
+<script src="store.js"></script>
+<script src="native.js"></script>
+<script src="brain.js"></script>
+<script src="iris.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

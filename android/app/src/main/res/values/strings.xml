@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Glimpse AI</string>
+    <color name="glimpse_bg">#07030F</color>
+    <style name="Theme.Glimpse" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/glimpse_bg</item>
+    </style>
+</resources>
